@@ -118,6 +118,13 @@ function getVisibleNotes() {
   });
   return result;
 }
+function tagToneIndex(tag) {
+  let hash = 0;
+  for (let i = 0; i < tag.length; i += 1) {
+    hash = (hash * 31 + tag.charCodeAt(i)) >>> 0;
+  }
+  return hash % 6;
+}
 function render() {
   updateCounts();
   const visible = getVisibleNotes();
@@ -129,9 +136,9 @@ function render() {
   $("#notesSubheading").textContent = query ? `Showing matches for “${escapeHTML(query)}”.` : "Your thoughts, all in one place.";
   grid.innerHTML = visible.map(note => {
     const mood = note.mood || {name:"Neutral",emoji:"☁️"};
-    const tags = (note.tags || []).map(tag=>`<span class="tag">${highlight(tag,query)}</span>`).join("");
+    const tags = (note.tags || []).map(tag=>`<span class="tag tag-tone-${tagToneIndex(tag)}">${highlight(tag,query)}</span>`).join("");
     const excerpt = plainText(note.content);
-    return `<article class="note-card" style="--card-glow:${note.category==="work"?"#60a5fa":note.category==="study"?"#fbbf24":note.category==="ideas"?"#f0abfc":"#a78bfa"}">
+    return `<article class="note-card" style="--card-glow:${note.category==="work"?"#38bdf8":note.category==="study"?"#f6c445":note.category==="ideas"?"#a59ef4":note.category==="personal"?"#f39c7d":"#5eead4"}">
       <div class="card-top"><span class="category-pill ${escapeHTML(note.category)}">${escapeHTML(note.category)}</span>
       <div class="card-actions"><button class="mini-action ${note.pinned?"pinned":""}" data-action="pin" data-id="${escapeHTML(note.id)}" title="${note.pinned?"Unpin":"Pin"} note" aria-label="Toggle pin">${note.pinned?"◆":"⌑"}</button>
       <button class="mini-action" data-action="edit" data-id="${escapeHTML(note.id)}" title="Edit note" aria-label="Edit note">✎</button>

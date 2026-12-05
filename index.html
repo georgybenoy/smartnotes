@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#17172f" />
+  <meta name="theme-color" content="#06444e" />
   <title>Smart Notes Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +11,17 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="canvas-bg" aria-hidden="true">
+    <div class="canvas-dots"></div>
+    <svg class="canvas-links" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <path d="M980 70 V250 Q980 280 1010 280 H1260" />
+      <path d="M260 660 H470 Q500 660 500 630 V480 Q500 450 530 450 H690" />
+      <circle cx="980" cy="70" r="3.5" />
+      <circle cx="1260" cy="280" r="3.5" />
+      <circle cx="260" cy="660" r="3.5" />
+      <circle cx="690" cy="450" r="3.5" />
+    </svg>
+  </div>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
   <div class="ambient ambient-three"></div>
