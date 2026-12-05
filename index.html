@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17172f" />
+  <title>Smart Notes Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+
+  <main class="app-shell">
+    <aside class="sidebar glass-panel">
+      <a class="brand" href="#" aria-label="Smart Notes Pro home">
+        <span class="brand-mark"><i class="fa-symbol">✦</i></span>
+        <span>smart<span class="brand-light">notes</span><small>PRO WORKSPACE</small></span>
+      </a>
+
+      <button class="primary-button create-button" id="createNoteBtn"><span>＋</span> Create a note</button>
+
+      <div class="sidebar-section">
+        <p class="section-label">WORKSPACE</p>
+        <button class="nav-item active" data-filter="all"><span>▦</span> All notes <b id="allCount">0</b></button>
+        <button class="nav-item" data-filter="pinned"><span>⌑</span> Pinned <b id="pinnedCount">0</b></button>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="section-label">QUICK FILTERS</p>
+        <button class="nav-item" data-filter="work"><span>▤</span> Work</button>
+        <button class="nav-item" data-filter="personal"><span>♡</span> Personal</button>
+        <button class="nav-item" data-filter="ideas"><span>✧</span> Ideas</button>
+        <button class="nav-item" data-filter="study"><span>⌘</span> Study</button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <span class="storage-icon">◈</span>
+          <div><strong>Your notes, your device</strong><p>Saved privately in this browser.</p></div>
+        </div>
+        <button class="nav-item" id="exportJsonBtn"><span>⇩</span> Export as JSON</button>
+        <button class="nav-item" id="exportTxtBtn"><span>≡</span> Export as TXT</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✦</span> smartnotes</div>
+        <div class="breadcrumbs">Workspace <span>/</span> <strong id="breadcrumbLabel">All notes</strong></div>
+        <div class="top-actions">
+          <span class="saved-indicator"><i></i> Saved locally</span>
+          <button class="icon-button" id="themeToggle" title="Toggle light/dark mode" aria-label="Toggle theme">☼</button>
+          <div class="avatar">G</div>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow">YOUR SECOND BRAIN, UPGRADED</p>
+            <h1>Make space for<br><span>brilliant thoughts.</span></h1>
+            <p class="welcome-copy">Capture ideas, organize your day, and let your notes do a little more.</p>
+          </div>
+          <div class="welcome-orb"><div class="orb-inner">✦</div><span class="orb-dot dot-a"></span><span class="orb-dot dot-b"></span></div>
+        </section>
+
+        <section class="toolbar">
+          <label class="search-box glass-panel">
+            <span class="search-icon">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search notes, keywords, or tags..." autocomplete="off" />
+            <kbd>⌘ K</kbd>
+          </label>
+          <label class="sort-control glass-panel">
+            <span>↕</span>
+            <select id="sortSelect" aria-label="Sort notes">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+            </select>
+          </label>
+          <button class="mobile-create primary-button" id="mobileCreateBtn">＋ New note</button>
+        </section>
+
+        <section class="smart-strip glass-panel">
+          <div class="smart-icon">✧</div>
+          <div><strong>Smart insights are on</strong><p>Every new note gets an instant summary, topic tags, and a mood label.</p></div>
+          <span class="mock-badge">MOCK AI</span>
+        </section>
+
+        <div class="notes-heading">
+          <div><h2 id="notesHeading">All notes <span id="headingCount">0</span></h2><p id="notesSubheading">Your thoughts, all in one place.</p></div>
+          <div class="view-label">▦ <span>Card view</span></div>
+        </div>
+
+        <section class="notes-grid" id="notesGrid" aria-live="polite"></section>
+        <div class="empty-state glass-panel" id="emptyState" hidden>
+          <div class="empty-art">✧</div>
+          <h3 id="emptyTitle">Your canvas is waiting.</h3>
+          <p id="emptyMessage">Create your first note and let the ideas flow.</p>
+          <button class="primary-button" id="emptyCreateBtn">＋ Create your first note</button>
+        </div>
+        <footer class="footer-note">Made for curious minds <span>✦</span> Your notes stay on this device.</footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="noteModal" hidden>
+    <section class="note-modal glass-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow">YOUR THOUGHTS, CAPTURED</p><h2 id="modalTitle">Create a note</h2></div><button class="icon-button close-modal" id="closeModalBtn" aria-label="Close">×</button></div>
+      <form id="noteForm">
+        <label class="field-label" for="noteTitle">Title</label>
+        <input class="form-input" id="noteTitle" maxlength="90" placeholder="Give your note a title..." required />
+        <div class="field-row">
+          <div class="field-grow"><label class="field-label" for="noteCategory">Category</label>
+            <select class="form-input" id="noteCategory"><option value="personal">Personal</option><option value="work">Work</option><option value="ideas">Ideas</option><option value="study">Study</option></select>
+          </div>
+          <label class="pin-option"><input type="checkbox" id="notePinned" /><span>⌑</span> Pin note</label>
+        </div>
+        <label class="field-label" for="noteContent">Your note</label>
+        <textarea class="form-input note-textarea" id="noteContent" rows="7" placeholder="Start writing...&#10;&#10;Tip: use **bold**, *italic*, # headings, or - bullet points." required></textarea>
+        <div class="editor-hint"><span>Markdown basics supported</span><span id="charCount">0 characters</span></div>
+        <div class="modal-actions"><button type="button" class="secondary-button" id="cancelModalBtn">Cancel</button><button type="submit" class="primary-button" id="saveNoteBtn">Save note <span>→</span></button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
